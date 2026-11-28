@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muhammad Prama Maulana — Portofolio</title>
+  <meta name="description" content="Portofolio Muhammad Prama Maulana: developer aplikasi mobile & web." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="logo">MPM<span>.</span></a>
+    <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#kontak" class="btn btn-small">Kontak</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow mono">// halo, saya</p>
+      <h1>Muhammad Prama<br /><em>Maulana</em></h1>
+      <p class="lead">
+        Developer yang membangun aplikasi <strong>mobile</strong> dan <strong>web</strong>
+        yang rapi, cepat, dan enak dipakai — dari Flutter sampai Python.
+      </p>
+      <div class="hero-cta">
+        <a href="#proyek" class="btn">Lihat Proyek</a>
+        <a href="#kontak" class="btn btn-ghost">Hubungi Saya</a>
+      </div>
+      <ul class="hero-meta mono">
+        <li><span class="dot"></span> Terbuka untuk kerja sama</li>
+        <li>📍 Indonesia</li>
+      </ul>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang" class="section reveal">
+      <h2 class="section-title"><span class="mono">01</span> Tentang</h2>
+      <div class="about">
+        <p>
+          Saya senang mengubah ide menjadi produk yang bisa langsung dipakai orang.
+          Fokus saya ada di pengembangan aplikasi mobile dengan Flutter, web modern,
+          serta pengolahan data menggunakan Python.
+        </p>
+        <p>
+          Di luar menulis kode, saya juga tertarik dengan jaringan komputer,
+          machine learning, dan terus belajar lewat tantangan seperti
+          <em>#100DaysOfFlutter</em>.
+        </p>
+        <div class="stats">
+          <div><strong data-count="10">0</strong><span>Proyek</span></div>
+          <div><strong data-count="100">0</strong><span>Hari ngoding Flutter</span></div>
+          <div><strong data-count="8">0</strong><span>Teknologi</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section id="keahlian" class="section reveal">
+      <h2 class="section-title"><span class="mono">02</span> Keahlian</h2>
+      <div class="skills">
+        <div class="skill-card">
+          <h3>Mobile</h3>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Android</li><li>Firebase</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3>Web</h3>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vue / Nuxt</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3>Data &amp; ML</h3>
+          <ul class="tags"><li>Python</li><li>Jupyter</li><li>Pandas</li><li>Keras</li></ul>
+        </div>
+        <div class="skill-card">
+          <h3>Tools</h3>
+          <ul class="tags"><li>Git</li><li>Docker</li><li>VS Code</li><li>Cisco Packet Tracer</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK -->
+    <section id="proyek" class="section reveal">
+      <h2 class="section-title"><span class="mono">03</span> Proyek Pilihan</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="all">Semua</button>
+        <button class="filter" data-filter="mobile">Mobile</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="data">Data</button>
+      </div>
+      <div class="projects">
+        <article class="project" data-cat="mobile">
+          <div class="project-thumb" style="--c1:#0ea5e9;--c2:#22d3ee">F</div>
+          <div class="project-body">
+            <h3>100 Days of Flutter</h3>
+            <p>Kumpulan 100 mini-aplikasi Flutter untuk melatih UI, state management, dan integrasi API.</p>
+            <ul class="tags small"><li>Flutter</li><li>Dart</li></ul>
+            <div class="project-links"><a href="#" target="_blank" rel="noopener">Kode ↗</a></div>
+          </div>
+        </article>
+        <article class="project" data-cat="web">
+          <div class="project-thumb" style="--c1:#f97316;--c2:#facc15">W</div>
+          <div class="project-body">
+            <h3>Website Portofolio</h3>
+            <p>Situs pribadi responsif dengan animasi ringan, mode gelap, dan filter proyek — tanpa framework.</p>
+            <ul class="tags small"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+            <div class="project-links"><a href="#" target="_blank" rel="noopener">Demo ↗</a><a href="#" target="_blank" rel="noopener">Kode ↗</a></div>
+          </div>
+        </article>
+        <article class="project" data-cat="data">
+          <div class="project-thumb" style="--c1:#a855f7;--c2:#ec4899">D</div>
+          <div class="project-body">
+            <h3>Analisis Data dengan Python</h3>
+            <p>Eksplorasi dan visualisasi dataset menggunakan Jupyter Notebook, Pandas, dan Matplotlib.</p>
+            <ul class="tags small"><li>Python</li><li>Pandas</li><li>Matplotlib</li></ul>
+            <div class="project-links"><a href="#" target="_blank" rel="noopener">Notebook ↗</a></div>
+          </div>
+        </article>
+        <article class="project" data-cat="data">
+          <div class="project-thumb" style="--c1:#10b981;--c2:#84cc16">ML</div>
+          <div class="project-body">
+            <h3>Model Klasifikasi Gambar</h3>
+            <p>Membangun dan melatih model deep learning sederhana untuk klasifikasi gambar dengan Keras.</p>
+            <ul class="tags small"><li>Keras</li><li>TensorFlow</li></ul>
+            <div class="project-links"><a href="#" target="_blank" rel="noopener">Kode ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN -->
+    <section id="pengalaman" class="section reveal">
+      <h2 class="section-title"><span class="mono">04</span> Pengalaman &amp; Pendidikan</h2>
+      <ol class="timeline">
+        <li>
+          <span class="mono when">2024 — Sekarang</span>
+          <h3>Freelance Developer</h3>
+          <p>Mengerjakan aplikasi mobile dan web untuk klien perorangan dan UMKM.</p>
+        </li>
+        <li>
+          <span class="mono when">2023</span>
+          <h3>Proyek Jaringan Komputer</h3>
+          <p>Merancang dan mensimulasikan topologi jaringan menggunakan Cisco Packet Tracer.</p>
+        </li>
+        <li>
+          <span class="mono when">20XX — 20XX</span>
+          <h3>Nama Kampus / Sekolah</h3>
+          <p>Jurusan / program studi Anda.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="section contact reveal">
+      <h2 class="section-title"><span class="mono">05</span> Kontak</h2>
+      <h3 class="contact-big">Punya ide proyek?<br /><em>Mari ngobrol.</em></h3>
+      <form class="contact-form" id="contact-form">
+        <input name="nama" placeholder="Nama" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <textarea name="pesan" rows="4" placeholder="Pesan" required></textarea>
+        <button class="btn" type="submit">Kirim Pesan</button>
+        <p class="form-note mono" id="form-note"></p>
+      </form>
+      <ul class="socials">
+        <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    © <span id="year"></span> Muhammad Prama Maulana · Dibuat dengan ☕
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

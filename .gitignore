@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+.DS_Store
+# aset mentah dari Prama (CV lama berisi nomor HP, PNG besar) tidak di-commit
+assets-source/
