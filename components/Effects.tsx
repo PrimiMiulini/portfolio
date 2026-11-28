@@ -144,6 +144,30 @@ export default function Effects() {
         });
       });
 
+      // Label section muncul seperti teks yang didekripsi saat masuk layar.
+      const GLYPHS = "ABCDEF0123456789#$%&@<>/{}";
+      document.querySelectorAll<HTMLElement>(".eyebrow").forEach((el) => {
+        const text = el.textContent ?? "";
+        el.setAttribute("aria-label", text);
+        let raf = 0;
+        const run = () => {
+          cancelAnimationFrame(raf);
+          let frame = 0;
+          const total = 26;
+          const tick = () => {
+            frame++;
+            el.textContent = text.split("").map((c, i) =>
+              /\s|·/.test(c) || frame > (i / text.length) * total + 4 ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+            ).join("");
+            if (frame < total + 6) raf = requestAnimationFrame(tick);
+            else el.textContent = text;
+          };
+          tick();
+        };
+        ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: run });
+        cleanups.push(() => { cancelAnimationFrame(raf); el.textContent = text; });
+      });
+
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((el, i) => {
         gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: "power3.out", delay: (i % 4) * 0.08, scrollTrigger: { trigger: el, start: "top 90%" } });
       });

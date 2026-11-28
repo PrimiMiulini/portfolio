@@ -1,11 +1,15 @@
+import Cat from "@/components/Cat";
 import CertCard from "@/components/CertCard";
 import CopyEmail from "@/components/CopyEmail";
 import Effects from "@/components/Effects";
 import { DecryptName, TypingRole } from "@/components/HeroText";
 import ModeToggle from "@/components/ModeToggle";
+import NetCanvas from "@/components/NetCanvas";
 import PhotoFlip from "@/components/PhotoFlip";
 import Projects from "@/components/Projects";
 import SkillGrid from "@/components/SkillGrid";
+import { ScrollProgress, StatusLine } from "@/components/StatusBits";
+import Terminal from "@/components/Terminal";
 import ThesisHash from "@/components/ThesisHash";
 import { certifications, experience, marquee, profile, stats, thesis } from "@/content/profile";
 import { skillGroups } from "@/content/skills";
@@ -32,6 +36,7 @@ export default async function Home() {
     <>
       <a className="skip" href="#main">Lewati ke konten</a>
       <Effects />
+      <Cat />
 
       <header className="site-header">
         <div className="wrap nav">
@@ -45,6 +50,7 @@ export default async function Home() {
           </nav>
           <ModeToggle />
         </div>
+        <ScrollProgress />
       </header>
 
       <main id="main">
@@ -52,6 +58,7 @@ export default async function Home() {
           <div className="blob b1" data-depth="40" aria-hidden="true" />
           <div className="blob b2" data-depth="-30" aria-hidden="true" />
           <div className="blob b3" data-depth="20" aria-hidden="true" />
+          <NetCanvas />
           <div className="wrap hero-grid">
             <div className="hero-text">
               <span className="badge hero-in"><span className="live" />{profile.status}</span>
@@ -136,6 +143,20 @@ export default async function Home() {
           </div>
         </section>
 
+        <section id="terminal" className="section tight">
+          <div className="wrap">
+            <p className="eyebrow">Terminal · coba ketik</p>
+            <h2 className="h2 split">Lebih suka command line?</h2>
+            <Terminal
+              name={profile.name} roles={profile.roles} lead={profile.lead}
+              email={profile.email} github={profile.github} linkedin={profile.linkedin} cv={profile.cv}
+              projects={projects.map((x) => ({ title: x.title, repo: x.repo, url: x.url, language: x.language }))}
+              skills={skillGroups.map((g) => ({ group: g.group, items: g.items.map((i) => i.name) }))}
+              certs={certifications.map((c) => c.label)}
+            />
+          </div>
+        </section>
+
         <section id="kontak" className="section tight">
           <div className="wrap">
             <p className="eyebrow">Kontak</p>
@@ -153,6 +174,7 @@ export default async function Home() {
       <footer className="site-footer">
         <div className="wrap">
           <span>© {new Date().getFullYear()} {profile.name}</span>
+          <StatusLine sha={process.env.VERCEL_GIT_COMMIT_SHA} builtAt={process.env.NEXT_PUBLIC_BUILD_TIME} />
           <span>Dibangun dengan Next.js · data proyek langsung dari GitHub</span>
         </div>
       </footer>
