@@ -47,19 +47,74 @@ export const thesis = {
   result: "Akurasi deteksi perubahan 100% di 36/36 skenario",
 };
 
-export const skills = [
-  { group: "Backend & Web", items: ["PHP", "Laravel", "Python", "MySQL", "CoreUI"] },
-  { group: "Security", items: ["Kali Linux", "Nmap", "Wireshark", "Burp Suite", "OWASP ZAP"] },
-  { group: "Tools", items: ["Postman", "Git"] },
+export type Certification = {
+  label: string;
+  title: string;
+  issuer: string;
+  date: string;
+  note?: string;
+  pages: { src: string; width: number; height: number }[];
+  pdf: string;
+  verify?: string;
+};
+
+/** Isi dari sertifikat asli Prama (assets-source/), pratinjau di public/certs. */
+export const certifications: Certification[] = [
+  {
+    label: "Analis Program · BNSP 2025",
+    title: "Sertifikat Kompetensi: Analis Program",
+    issuer: "Badan Nasional Sertifikasi Profesi (BNSP) melalui LSP Universitas Bina Sarana Informatika",
+    date: "15 September 2025",
+    note: "Bidang Pengembang Perangkat Lunak. Berlaku 3 tahun.",
+    pages: [
+      { src: "/certs/bnsp.jpg", width: 1130, height: 1600 },
+      { src: "/certs/bnsp-2.jpg", width: 1132, height: 1600 },
+    ],
+    pdf: "/certs/bnsp.pdf",
+  },
+  {
+    label: "MTCNA MikroTik 2024",
+    title: "MikroTik Certified Network Associate (MTCNA)",
+    issuer: "MikroTik",
+    date: "26 Januari 2024",
+    note: "Berlaku 3 tahun sejak diterbitkan.",
+    pages: [{ src: "/certs/mtcna.jpg", width: 1132, height: 1600 }],
+    pdf: "/certs/mtcna.pdf",
+    verify: "https://mikrotik.com/certificates",
+  },
+  {
+    label: "PHPid 2024",
+    title: "Sertifikat Lulus Ujian “Mini Project HRIS”",
+    issuer: "Komunitas PHP Indonesia bekerja sama dengan Universitas BSI",
+    date: "14 Februari 2024",
+    pages: [{ src: "/certs/phpid.jpg", width: 1600, height: 972 }],
+    pdf: "/certs/phpid.pdf",
+  },
+  {
+    label: "Python PCAP 2023",
+    title: "PCAP: Programming Essentials in Python",
+    issuer: "Cisco Networking Academy & OpenEDG Python Institute",
+    date: "23 Juli 2023",
+    pages: [{ src: "/certs/python-pcap.jpg", width: 1600, height: 1132 }],
+    pdf: "/certs/python-pcap.pdf",
+  },
+  {
+    label: "TOEFL 2026",
+    title: "TOEFL Prediction Test",
+    issuer: "Lembaga Bahasa Universitas Bina Sarana Informatika",
+    date: "28 Agustus 2026",
+    note: "Skor total 657.",
+    pages: [{ src: "/certs/toefl.jpg", width: 1600, height: 1132 }],
+    pdf: "/certs/toefl.pdf",
+  },
+  {
+    label: "Cisco Cybersecurity 2025",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    date: "17 Januari 2025",
+    pages: [{ src: "/certs/cisco-cybersecurity.jpg", width: 1600, height: 1084 }],
+    pdf: "/certs/cisco-cybersecurity.pdf",
+  },
 ];
 
-export const certifications = [
-  "Analis Program · BNSP 2025",
-  "MTCNA MikroTik 2024",
-  "PHPid 2024",
-  "Python PCAP 2023",
-  "TOEFL 2026",
-  "Cisco Cybersecurity",
-];
-
-export const marquee = ["PHP", "Laravel", "Python", "MySQL", "CoreUI", "Burp Suite", "Nmap", "Wireshark", "OWASP ZAP", "Postman", "Git"];
+export const marquee = ["PHP", "Laravel", "Python", "MySQL", "CoreUI", "Burp Suite", "Nmap", "Wireshark", "OWASP ZAP", "Postman", "Git", "Docker"];

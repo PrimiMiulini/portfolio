@@ -1,11 +1,14 @@
+import CertCard from "@/components/CertCard";
 import CopyEmail from "@/components/CopyEmail";
 import Effects from "@/components/Effects";
 import { DecryptName, TypingRole } from "@/components/HeroText";
 import ModeToggle from "@/components/ModeToggle";
 import PhotoFlip from "@/components/PhotoFlip";
 import Projects from "@/components/Projects";
+import SkillGrid from "@/components/SkillGrid";
 import ThesisHash from "@/components/ThesisHash";
-import { certifications, experience, marquee, profile, skills, stats, thesis } from "@/content/profile";
+import { certifications, experience, marquee, profile, stats, thesis } from "@/content/profile";
+import { skillGroups } from "@/content/skills";
 import { fallbackProjects, projectOverrides } from "@/content/projects";
 import { getProjects } from "@/lib/github";
 
@@ -127,17 +130,9 @@ export default async function Home() {
           <div className="wrap">
             <p className="eyebrow">Keahlian</p>
             <h2 className="h2 split">Backend di depan, security di belakangnya.</h2>
-            <div className="skills">
-              {skills.map((g) => (
-                <div className="sk reveal" key={g.group}>
-                  <h3>{g.group}</h3>
-                  <ul className="tags">{g.items.map((s) => <li className="tag" key={s}>{s}</li>)}</ul>
-                </div>
-              ))}
-            </div>
-            <ul className="certs" aria-label="Sertifikasi">
-              {certifications.map((c) => <li className="cert reveal" key={c}>{c}</li>)}
-            </ul>
+            <SkillGrid groups={skillGroups}>
+              <CertCard certs={certifications} />
+            </SkillGrid>
           </div>
         </section>
 
