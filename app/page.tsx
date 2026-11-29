@@ -30,6 +30,9 @@ export default async function Home() {
     fallback: fallbackProjects,
     overrides: projectOverrides,
     token: process.env.GITHUB_TOKEN,
+    // Saat build pakai cadangan agar build tidak gagal; saat revalidasi lempar error
+    // agar halaman terakhir yang berhasil tetap tampil.
+    throwOnError: process.env.NEXT_PHASE !== "phase-production-build",
   });
 
   return (

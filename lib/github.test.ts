@@ -104,6 +104,11 @@ describe("getProjects", () => {
     expect(res.source).toBe("fallback");
   });
 
+  it("melempar error bila throwOnError aktif", async () => {
+    const fetcher = vi.fn().mockResolvedValue({ ok: false, status: 403, json: async () => ({}) });
+    await expect(getProjects({ fetcher, fallback, overrides: {}, throwOnError: true })).rejects.toThrow("403");
+  });
+
   it("memakai cadangan bila belum ada repo bertopik portfolio", async () => {
     const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => [repo({ topics: [] })] });
     const res = await getProjects({ fetcher, fallback, overrides: {} });

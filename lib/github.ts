@@ -68,6 +68,12 @@ export async function getProjects(opts: {
   fallback: Project[];
   overrides: ProjectOverrides;
   token?: string;
+  /**
+   * true: lempar error alih-alih memakai cadangan. Dipakai saat revalidasi ISR,
+   * supaya Next.js tetap menyajikan halaman terakhir yang berhasil dan mencoba
+   * lagi di request berikutnya, bukan menyimpan data cadangan selama 1 jam.
+   */
+  throwOnError?: boolean;
 }): Promise<{ projects: Project[]; source: "github" | "fallback" }> {
   const fetcher = opts.fetcher ?? (fetch as unknown as FetchLike);
   const headers: Record<string, string> = {
@@ -88,7 +94,9 @@ export async function getProjects(opts: {
     const projects = toProjects(data as GitHubRepo[], opts.overrides);
     if (projects.length === 0) return { projects: opts.fallback, source: "fallback" };
     return { projects, source: "github" };
-  } catch {
+  } catch (err) {
+    console.error("[github] gagal mengambil proyek:", err);
+    if (opts.throwOnError) throw err;
     return { projects: opts.fallback, source: "fallback" };
   }
 }

@@ -22,7 +22,7 @@ export const SPRITE_H = 20;
 
 export type Face = "normal" | "blink" | "happy" | "angry" | "sleep";
 export type Pose = "stand" | "walk" | "point" | "angry" | "sleep" | "jump";
-/** pajamas: baju tidur + topi tidur (dipakai saat mode gelap). */
+/** pajamas: baju tidur + topi tidur (dipakai saat malam sungguhan, 20.00–06.00). */
 export type FrameOpts = { pose: Pose; face: Face; step?: number; tail?: number; pajamas?: boolean };
 
 const HEAD_TOP = [

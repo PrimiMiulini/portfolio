@@ -2,26 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { catFrame, PALETTE, SPRITE_H, SPRITE_W, type Face, type Pose } from "@/lib/cat-sprite";
-import { forClick, forCommand, forDialogClosed, forSection, greeting, idleThought, newMemory } from "./cat-voice";
+import { forAngry, forClick, forCommand, forDialogClosed, forPet, forSection, forWoken, greeting, idleThought, isNight, newMemory, type Speech } from "./cat-voice";
 
 type Pop = { id: number; x: number; kind: "heart" | "note" | "anger" };
 type Override = { pose: Pose; face: Face; until: number } | null;
 
 const WALK = 60, RUN = 300, ACC = 420, FLEE_ACC = 1400; // px/s, px/s²
 const ANGRY_CLICKS = 5, CLICK_WINDOW = 2500, SLEEP_AFTER = 18000;
-// Reaksi saat dielus/diganggu. Komentar soal tombol & section ada di cat-voice.ts.
-const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
-const PETTED = [
-  "Purrr... enak~", "Meong! Elus lagi dong", "Mrrrp~ hehe", "Nyaa~ geli tau!",
-  "Purr purr... di situ, di situ~", "Meoong <3", "Kamu wangi ikan ya?", "Hehe, aku suka kamu~",
-  "Bos Prama juga suka ngelus aku kayak gini~", "Purr... kamu boleh main ke sini tiap hari",
-];
-const PETTED_NIGHT = [
-  "Mrr... ngantuk~", "Purr... elus pelan-pelan ya", "Hoaam... temenin bobo yuk",
-  "Meong... udah malem lho~", "Zzz... eh, aku masih bangun kok!",
-];
-const ANGRY = ["HSSSS! Udah ah!", "Ih! Jangan diuyel terus! >:(", "Grrr... aku ngambek!", "Meong! Bulu aku berantakan tau!"];
-const WOKEN = ["Hoaaam... siapa sih?", "Mrrr... lima menit lagi...", "Eh? Ada ikan?", "Nyaa... aku lagi mimpi tuna..."];
+// Semua kalimatnya ada di cat-voice.ts.
+const nightNow = () => isNight(new Date().getHours());
 const HEART = [".KK.KK.", "KPPKPPK", "KPPPPPK", ".KPPPK.", "..KPK..", "...K..."];
 function PixelHeart() {
   return (
@@ -53,13 +42,23 @@ export default function Cat() {
   const [fx, setFx] = useState<"" | "hop" | "shake">("");
   const [asleep, setAsleep] = useState(false);
 
-  const say = useCallback((text: string, ms?: number) => {
-    const dur = ms ?? Math.min(1800 + text.length * 45, 5200); // kalimat panjang tampil lebih lama
+  const seq = useRef<number[]>([]);
+  // Array = beberapa gelembung berurutan (buat lelucon yang butuh jeda).
+  const say = useCallback((speech: Speech, ms?: number) => {
+    const parts = Array.isArray(speech) ? speech : [speech];
     const now = performance.now();
-    talk.current = { until: now + dur, last: now };
+    seq.current.forEach((t) => window.clearTimeout(t));
+    seq.current = [];
     window.clearTimeout(bubbleTimer.current);
-    setBubble(text);
-    bubbleTimer.current = window.setTimeout(() => setBubble(null), dur);
+    let at = 0;
+    parts.forEach((text, i) => {
+      if (i === 0) setBubble(text);
+      else seq.current.push(window.setTimeout(() => setBubble(text), at));
+      const dur = ms ?? Math.min(1800 + text.length * 45, 5200); // kalimat panjang tampil lebih lama
+      at += i < parts.length - 1 ? Math.max(1100, dur * 0.7) : dur;
+    });
+    talk.current = { until: now + at, last: now };
+    bubbleTimer.current = window.setTimeout(() => setBubble(null), at);
   }, []);
 
   const burst = useCallback((kind: Pop["kind"], n: number) => {
@@ -88,7 +87,7 @@ export default function Cat() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const st = s.current;
     const scale = () => (window.innerWidth < 600 ? 2 : 3);
-    let sc = 0, lastKey = "";
+    let sc = 0, lastKey = "", night = nightNow(), nightAt = 0;
 
     const setup = () => {
       sc = scale();
@@ -101,8 +100,8 @@ export default function Cat() {
     const width = () => SPRITE_W * sc;
     const maxX = () => Math.max(window.innerWidth - width() - 8, 8);
     const draw = (pose: Pose, face: Face) => {
-      // Mode gelap = waktunya tidur: pakai piyama & topi tidur.
-      const pajamas = document.documentElement.classList.contains("mode-dark");
+      // Malam sungguhan (20.00–06.00) = pakai piyama & topi tidur. Tema gelap/terang tidak berpengaruh.
+      const pajamas = night;
       const key = `${pose}|${face}|${st.step % 4}|${st.tail}|${pajamas}`;
       if (key === lastKey) return;
       lastKey = key;
@@ -123,15 +122,15 @@ export default function Cat() {
     el.style.transform = `translate3d(${st.x}px,0,0)`;
     if (reduce) {
       draw("stand", "normal");
-      const mo = new MutationObserver(() => draw("stand", "normal"));
-      mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-      return () => mo.disconnect();
+      const t = window.setInterval(() => { night = nightNow(); draw("stand", "normal"); }, 60000);
+      return () => window.clearInterval(t);
     }
 
     let raf = 0, last = performance.now();
     const frame = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
+      if (now - nightAt > 5000) { nightAt = now; night = nightNow(); }
 
       // Bangun sendiri setelah tidur sebentar.
       if (st.sleeping && now > st.sleepUntil) {
@@ -168,7 +167,8 @@ export default function Cat() {
         } else if (arrived && st.wait <= 0) {
           st.afterArrive = null;
           st.max = WALK; st.acc = ACC;
-          if (now - st.lastTouch > SLEEP_AFTER && Math.random() < 0.5) {
+          // Hanya tidur kalau memang sudah malam di dunia nyata.
+          if (night && now - st.lastTouch > SLEEP_AFTER && Math.random() < 0.5) {
             st.sleeping = true; setAsleep(true);
             st.sleepUntil = now + 10000 + Math.random() * 12000;
           } else {
@@ -223,8 +223,8 @@ export default function Cat() {
       st.target = Math.min(Math.max(cx >= st.x + w / 2 ? cx - w * 0.85 : cx - w * 0.15, 8), maxX);
       st.max = RUN; st.acc = FLEE_ACC; st.wait = 0; st.over = null;
       st.afterArrive = "point";
-      if (remark && "defer" in remark) pending.current = { kind: remark.defer, name: remark.name };
-      else if (remark) say(remark.text);
+      if ("defer" in remark) pending.current = { kind: remark.defer, name: remark.name };
+      else say(remark.text);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
@@ -236,7 +236,7 @@ export default function Cat() {
       if (!(e.target instanceof HTMLDialogElement) || !pending.current) return;
       const { kind, name } = pending.current;
       pending.current = null;
-      window.setTimeout(() => say(forDialogClosed(kind, name)), 200);
+      window.setTimeout(() => say(forDialogClosed(kind, name, mem.current)), 200);
     };
     document.addEventListener("close", onClose, true);
     return () => document.removeEventListener("close", onClose, true);
@@ -247,7 +247,7 @@ export default function Cat() {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (e.key !== "Enter" || !(t instanceof HTMLInputElement) || !t.closest(".term")) return;
-      const line = forCommand(t.value);
+      const line = forCommand(t.value, mem.current);
       if (line) { s.current.lastTouch = performance.now(); say(line); }
     };
     document.addEventListener("keydown", onKey, true);
@@ -271,19 +271,19 @@ export default function Cat() {
     document.querySelectorAll("main section[id]").forEach((sec) => io.observe(sec));
     const idle = window.setInterval(() => {
       const now = performance.now();
-      if (quiet() && now - s.current.lastTouch > 25000 && now - talk.current.last > 30000 && Math.random() < 0.5) say(idleThought());
+      if (quiet() && now - s.current.lastTouch > 25000 && now - talk.current.last > 30000 && Math.random() < 0.5) say(idleThought(mem.current));
     }, 8000);
     return () => { window.clearTimeout(hello); io.disconnect(); window.clearInterval(idle); };
   }, [say]);
 
-  useEffect(() => () => window.clearTimeout(bubbleTimer.current), []);
+  useEffect(() => () => { window.clearTimeout(bubbleTimer.current); seq.current.forEach((t) => window.clearTimeout(t)); }, []);
 
   const pet = () => {
     const now = performance.now();
     const st = s.current;
     if (wake()) {
       st.over = { pose: "stand", face: "blink", until: now + 900 };
-      say(pick(WOKEN), 2200);
+      say(forWoken(mem.current), 2200);
       return;
     }
     if (st.over?.pose === "angry" && now < st.over.until) { burst("anger", 1); play("shake"); return; }
@@ -293,7 +293,7 @@ export default function Cat() {
     if (clicks.current.length >= ANGRY_CLICKS) {
       clicks.current = [];
       st.over = { pose: "angry", face: "angry", until: now + 1600 };
-      say(pick(ANGRY), 2600);
+      say(forAngry(mem.current), 2600);
       burst("anger", 3);
       play("shake");
       // Setelah marah, kabur ke sisi yang jauh.
@@ -310,7 +310,7 @@ export default function Cat() {
       play("hop");
     } else {
       st.over = { pose: "stand", face: "happy", until: now + 1600 };
-      say(pick(document.documentElement.classList.contains("mode-dark") ? PETTED_NIGHT : PETTED), 2000);
+      say(forPet(mem.current), 2000);
       burst("note", 2);
       play("hop");
     }
